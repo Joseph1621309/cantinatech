@@ -1,0 +1,22 @@
+services:
+  cantinatech:
+    build: .
+    image: cantinatech
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-3000}:3000"
+    environment:
+      # Horário local: usado nas regras de funcionamento da cantina.
+      TZ: ${TZ:-America/Sao_Paulo}
+      # Vazio = segredo temporário (todos precisam entrar de novo a cada reinício).
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      # Só têm efeito na primeira inicialização, quando o banco é criado.
+      INITIAL_OWNER_NAME: ${INITIAL_OWNER_NAME:-}
+      INITIAL_OWNER_EMAIL: ${INITIAL_OWNER_EMAIL:-}
+      INITIAL_OWNER_PASSWORD: ${INITIAL_OWNER_PASSWORD:-}
+    volumes:
+      - cantinatech-data:/data
+
+volumes:
+  cantinatech-data:
