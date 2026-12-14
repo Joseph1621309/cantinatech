@@ -1,0 +1,6 @@
+{
+  "name": "CantinaTech",
+  "description": "Plataforma integrada de pedidos antecipados, operação de cozinha, estoque e gestão financeira para cantinas corporativas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

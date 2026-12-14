@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand & Rose Palette - Modern Corporate Soft */
+  --ct-rose-primary: #E98F9A;
+  --ct-rose-secondary: #C96D83;
+  --ct-rose-blush: #F7DDE1;
+  --ct-rose-soft: #FFF7F7;
+  --ct-wine-deep: #79364F;
+
+  /* Neutral Surfaces & Typography */
+  --ct-surface: #FFFFFF;
+  --ct-surface-muted: #F5F2F1;
+  --ct-ink: #343238;
+  --ct-ink-muted: #6A6368;
+  --ct-border: #EBDCDC;
+  --ct-border-subtle: rgba(121, 54, 79, 0.10);
+
+  /* Complementary & Semantic Color Theory Tokens */
+  --ct-teal: #39877F;
+  --ct-teal-soft: #EAF4F3;
+  --ct-green: #6D9D7B;
+  --ct-green-soft: #EEF5F0;
+  --ct-amber: #E5B75B;
+  --ct-amber-soft: #FCF6E8;
+  --ct-danger: #C85B61;
+  --ct-danger-soft: #FAECEE;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--ct-ink);
+    background-color: var(--ct-rose-soft);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--ct-wine-deep);
+    outline-offset: 2px;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+}

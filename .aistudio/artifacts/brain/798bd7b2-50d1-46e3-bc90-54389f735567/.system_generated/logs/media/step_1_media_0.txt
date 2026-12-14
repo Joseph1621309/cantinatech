@@ -1,0 +1,2030 @@
+# PROMPT MESTRE — DESENVOLVIMENTO DA PLATAFORMA CANTINATECH
+## Aplicação web responsiva, API funcional e sistema integrado de gerenciamento de cantina
+
+---
+
+# 1. PAPEL E RESPONSABILIDADE DA IA
+
+Atue como uma equipe multidisciplinar de desenvolvimento de software, composta por:
+
+- Arquiteto de Software Sênior;
+- Engenheiro de Backend especializado em APIs REST;
+- Engenheiro de Frontend especializado em aplicações web modernas;
+- Engenheiro de Banco de Dados;
+- Especialista em Engenharia de Requisitos;
+- Especialista em UX/UI Design;
+- Especialista em Segurança da Informação;
+- Analista de Regras de Negócio;
+- Engenheiro de Qualidade e Testes de Software.
+
+Sua responsabilidade é projetar, implementar e entregar um protótipo funcional da plataforma **CantinaTech**, respeitando rigorosamente a documentação de levantamento de requisitos fornecida como referência.
+
+Não desenvolva apenas uma representação visual ou um conjunto de telas estáticas. O objetivo é construir uma aplicação interativa, com fluxos de navegação reais, operações CRUD, API estruturada, persistência de dados, validações, controle de permissões e integração entre os diferentes módulos.
+
+O sistema deverá representar o funcionamento de uma cantina corporativa que atende funcionários de uma empresa e usuários externos, permitindo antecipar pedidos, realizar pagamentos, organizar a produção, controlar estoque e acompanhar indicadores administrativos.
+
+**Regra fundamental:** nenhuma funcionalidade deverá ser considerada implementada simplesmente porque existe um botão ou elemento visual correspondente. Todas as ações deverão possuir comportamento funcional, validação e resposta coerente do sistema.
+
+---
+
+# 2. CONTEXTUALIZAÇÃO E OBJETIVO DO CANTINATECH
+
+O CantinaTech é uma plataforma digital desenvolvida para solucionar problemas operacionais encontrados em cantinas corporativas.
+
+O cenário atual apresenta:
+
+- Concentração de consumidores em um único horário de intervalo;
+- Formação de extensas filas;
+- Lentidão no processamento de pedidos;
+- Pagamentos realizados presencialmente;
+- Falhas de comunicação entre atendentes e cozinha;
+- Falta de visibilidade sobre a disponibilidade dos produtos;
+- Desorganização do estoque;
+- Dificuldade de acompanhar vendas e faturamento;
+- Ausência de indicadores financeiros consolidados.
+
+A solução deverá permitir que os consumidores consultem antecipadamente o cardápio, selecionem os produtos desejados, personalizem seus pedidos, realizem o pagamento e acompanhem o preparo.
+
+Os funcionários da cantina deverão receber os pedidos em uma fila organizada, atualizar seus respectivos estados e registrar a retirada dos produtos.
+
+Os gerentes deverão administrar produtos, categorias, estoque, fornecedores e usuários.
+
+Os proprietários deverão ter acesso a uma visão gerencial e estratégica, com indicadores financeiros e relatórios de desempenho.
+
+## Objetivo principal
+
+Construir uma plataforma multiplataforma, acessível por navegadores web e dispositivos móveis, que digitalize os processos operacionais da cantina e reduza os gargalos de atendimento.
+
+O sistema deverá possuir quatro grandes áreas:
+
+1. Área do cliente;
+2. Área operacional dos funcionários da cantina;
+3. Área administrativa do gerente;
+4. Área gerencial do proprietário.
+
+Os diferentes perfis deverão compartilhar a mesma base de dados e os mesmos registros operacionais, respeitando suas permissões individuais.
+
+---
+
+# 3. DIRETRIZES TECNOLÓGICAS E ARQUITETURA
+
+Desenvolva uma aplicação full-stack organizada, modular e preparada para evolução.
+
+## 3.1. Frontend
+
+Utilize preferencialmente:
+
+- React;
+- TypeScript;
+- Vite, quando compatível com o ambiente;
+- Tailwind CSS;
+- Biblioteca de componentes reutilizáveis;
+- Lucide Icons;
+- Biblioteca de gráficos para dashboards;
+- React Router para navegação;
+- Gerenciamento de estado adequado à aplicação.
+
+A interface deverá ser responsiva, adaptando-se a:
+
+- Computadores Windows;
+- Computadores Linux;
+- Tablets;
+- Smartphones Android;
+- Smartphones iOS;
+- Diferentes navegadores modernos.
+
+Priorize uma experiência web responsiva com características de PWA, sem afirmar que existe um aplicativo nativo Android ou iOS quando isso não tiver sido implementado.
+
+## 3.2. Backend e API
+
+Implemente uma API REST utilizando preferencialmente:
+
+- Node.js;
+- TypeScript;
+- Express ou arquitetura equivalente compatível com o ambiente;
+- Organização por módulos e responsabilidades;
+- Middlewares de autenticação e autorização;
+- Validação de dados;
+- Tratamento centralizado de erros;
+- Documentação OpenAPI/Swagger.
+
+O backend deverá concentrar as regras de negócio.
+
+O frontend não poderá ser responsável por determinar se uma operação é permitida. Toda validação crítica deverá ser realizada também no servidor.
+
+A comunicação entre frontend e backend deverá ocorrer por requisições HTTP, utilizando JSON.
+
+Utilize uma estrutura semelhante a:
+
+/src
+  /frontend
+    /components
+    /pages
+    /layouts
+    /hooks
+    /services
+    /contexts
+    /styles
+
+  /backend
+    /controllers
+    /services
+    /repositories
+    /routes
+    /middlewares
+    /validators
+    /models
+    /utils
+
+  /shared
+    /types
+    /constants
+
+  /database
+    /migrations
+    /seeds
+
+Adapte essa organização à estrutura efetivamente suportada pelo ambiente, mantendo a separação lógica entre as camadas.
+
+## 3.3. Banco de dados
+
+A documentação determina obrigatoriamente a utilização de um banco de dados relacional.
+
+Portanto:
+
+- Utilize PostgreSQL como primeira opção;
+- Utilize SQLite como alternativa para desenvolvimento local, caso necessário;
+- Não utilize Firestore ou outro banco NoSQL como substituto do banco relacional principal;
+- Utilize migrations para estruturar o banco;
+- Utilize relacionamentos e chaves estrangeiras;
+- Implemente integridade referencial;
+- Utilize transações nas operações financeiras e de estoque;
+- Garanta consistência entre pedidos, pagamentos e movimentações.
+
+O sistema deverá possuir persistência real.
+
+Não utilize arrays, variáveis globais ou objetos em memória como substitutos permanentes do banco de dados.
+
+Se o ambiente não disponibilizar um banco de dados externo, implemente uma alternativa relacional local e documente claramente suas limitações.
+
+## 3.4. Padrão arquitetural
+
+Adote uma arquitetura organizada em camadas:
+
+1. Presentation Layer: interface do usuário;
+2. API Layer: recebimento e encaminhamento das requisições;
+3. Controller Layer: interpretação das solicitações;
+4. Service Layer: aplicação das regras de negócio;
+5. Repository Layer: comunicação com o banco;
+6. Database Layer: armazenamento persistente.
+
+Não concentre toda a lógica em um único arquivo.
+
+Não duplique regras de negócio em diferentes componentes.
+
+---
+
+# 4. IDENTIDADE VISUAL E DESIGN SYSTEM
+
+Esta seção é obrigatória.
+
+A identidade visual deverá utilizar tons de rosa como principal característica estética, acompanhados de cores complementares e cores de apoio estrategicamente selecionadas com base na teoria das cores.
+
+O resultado deverá transmitir:
+
+- Modernidade;
+- Organização;
+- Agilidade;
+- Confiabilidade;
+- Acolhimento;
+- Profissionalismo;
+- Tecnologia;
+- Facilidade de utilização.
+
+Não desenvolva uma interface excessivamente infantil, romântica ou saturada. O rosa deverá ser utilizado de maneira sofisticada, equilibrada e profissional.
+
+## 4.1. Conceito visual
+
+Adote o conceito:
+
+**Modern Corporate Soft — Tecnologia com acolhimento visual.**
+
+A identidade deverá combinar uma base clara e limpa, tons de rosa salmão e rosa queimado, contrastes em vinho profundo e elementos de apoio em verde-azulado.
+
+A interface deve parecer um produto SaaS profissional, comparável a plataformas modernas de gestão empresarial e alimentação.
+
+## 4.2. Paleta de cores principal
+
+Utilize a seguinte paleta como referência inicial:
+
+| Aplicação | Cor | Código |
+|---|---|---|
+| Rosa principal | Rosa salmão | #E98F9A |
+| Rosa secundário | Rosa queimado | #C96D83 |
+| Rosa claro | Rosa blush | #F7DDE1 |
+| Rosa muito claro | Fundo suave | #FFF7F7 |
+| Vinho profundo | Contraste e hierarquia | #79364F |
+| Branco | Superfícies | #FFFFFF |
+| Cinza quente | Fundo secundário | #F5F2F1 |
+| Cinza escuro | Textos | #343238 |
+
+## 4.3. Teoria das cores e cores complementares
+
+A composição deverá considerar a relação cromática entre os tons de rosa e seus complementares.
+
+Utilize:
+
+**Verde-azulado — #39877F**
+
+Aplicação:
+- Elementos de destaque secundário;
+- Indicadores positivos;
+- Elementos de navegação selecionados;
+- Informações de confirmação;
+- Gráficos e indicadores de desempenho.
+
+Essa cor oferece contraste cromático com a família dos rosas e contribui para equilibrar a composição.
+
+**Verde suave — #6D9D7B**
+
+Aplicação:
+- Pedidos concluídos;
+- Confirmações;
+- Disponibilidade;
+- Indicadores positivos.
+
+**Amarelo-dourado — #E5B75B**
+
+Aplicação:
+- Alertas;
+- Pedidos aguardando;
+- Estoque próximo do mínimo;
+- Avisos de atenção.
+
+**Vermelho queimado — #C85B61**
+
+Aplicação:
+- Erros;
+- Cancelamentos;
+- Produtos indisponíveis;
+- Operações rejeitadas.
+
+Não utilize essas cores aleatoriamente. Cada uma deverá possuir uma função semântica consistente.
+
+A paleta deverá ser implementada por meio de tokens globais de design, evitando valores de cores dispersos pelo código.
+
+## 4.4. Distribuição cromática
+
+Utilize uma distribuição visual aproximada:
+
+- 55% de superfícies claras e brancas;
+- 25% de tons de rosa;
+- 10% de cores complementares;
+- 10% de cores neutras e contrastes.
+
+Essa distribuição é orientativa, não uma regra matemática rígida.
+
+O rosa deverá aparecer principalmente em:
+
+- Identidade da marca;
+- Botões primários;
+- Elementos de navegação selecionados;
+- Destaques de informações;
+- Cabeçalhos e detalhes dos cards;
+- Elementos gráficos.
+
+Evite utilizar rosa saturado em grandes áreas de texto ou fundos extensos.
+
+## 4.5. Tipografia
+
+Utilize uma fonte moderna e legível, preferencialmente:
+
+- Inter;
+- Manrope;
+- Poppins.
+
+Estabeleça hierarquia tipográfica clara:
+
+- Títulos de página;
+- Subtítulos;
+- Cabeçalhos de cards;
+- Textos de apoio;
+- Informações operacionais;
+- Metadados e identificadores.
+
+## 4.6. Componentes visuais
+
+Crie componentes reutilizáveis:
+
+- Botões primários, secundários e de perigo;
+- Cards de produtos;
+- Cards de indicadores;
+- Tabelas;
+- Badges de status;
+- Modais;
+- Dropdowns;
+- Campos de formulário;
+- Barras de pesquisa;
+- Filtros;
+- Paginação;
+- Menus laterais;
+- Notificações;
+- Skeleton loaders;
+- Estados vazios;
+- Mensagens de erro.
+
+Utilize bordas suaves, espaçamentos consistentes e sombras discretas.
+
+Não transforme todos os componentes em cartões excessivamente arredondados.
+
+## 4.7. Acessibilidade
+
+Garanta:
+
+- Contraste adequado entre texto e fundo;
+- Navegação por teclado;
+- Identificação de campos;
+- Estados de foco visíveis;
+- Textos alternativos;
+- Mensagens de erro compreensíveis;
+- Não depender exclusivamente das cores para comunicar estados;
+- Tamanhos de interação adequados para dispositivos móveis.
+
+---
+
+# 5. IDENTIDADE DA MARCA E ESTRUTURA DE NAVEGAÇÃO
+
+Desenvolva uma identidade visual para o CantinaTech.
+
+O logotipo poderá utilizar uma representação minimalista que combine elementos de alimentação e tecnologia.
+
+Utilize o nome CantinaTech de maneira consistente.
+
+Crie uma estrutura de navegação diferente conforme o perfil autenticado.
+
+Não exponha módulos administrativos aos clientes.
+
+## 5.1. Navegação do cliente
+
+- Início;
+- Cardápio;
+- Meus pedidos;
+- Histórico;
+- Comprovantes;
+- Suporte;
+- Meu perfil.
+
+## 5.2. Navegação do funcionário da cantina
+
+- Painel operacional;
+- Fila de pedidos;
+- Em preparo;
+- Prontos para retirada;
+- Pedidos concluídos;
+- Pedidos cancelados;
+- Ocorrências;
+- Perfil.
+
+## 5.3. Navegação do gerente
+
+- Dashboard;
+- Pedidos;
+- Produtos;
+- Categorias;
+- Disponibilidade;
+- Estoque;
+- Fornecedores;
+- Usuários;
+- Relatórios;
+- Configurações.
+
+## 5.4. Navegação do proprietário
+
+- Visão geral;
+- Vendas;
+- Faturamento;
+- Custos;
+- Ticket médio;
+- Produtos mais vendidos;
+- Desempenho;
+- Relatórios;
+- Histórico administrativo.
+
+---
+
+# 6. SISTEMA DE AUTENTICAÇÃO E CONTROLE DE ACESSO
+
+Implemente um sistema de autenticação com diferentes perfis.
+
+Os perfis principais são:
+
+1. CLIENTE_INTERNO;
+2. CLIENTE_EXTERNO;
+3. FUNCIONARIO_CANTINA;
+4. GERENTE;
+5. PROPRIETARIO.
+
+## 6.1. Cadastro
+
+Implemente:
+
+- Cadastro de usuários;
+- Nome completo;
+- E-mail;
+- Senha;
+- Confirmação de senha;
+- Identificação do tipo de usuário;
+- CPF para usuários externos;
+- Validação de e-mail;
+- Verificação de CPF;
+- Proteção contra cadastros duplicados.
+
+Não permita que um usuário comum se cadastre diretamente como gerente ou proprietário.
+
+A atribuição de permissões administrativas deverá ser realizada por um administrador autorizado.
+
+## 6.2. Login
+
+Implemente:
+
+- Login por e-mail e senha;
+- Validação de credenciais;
+- Sessão autenticada;
+- Logout;
+- Recuperação de senha;
+- Proteção das rotas;
+- Redirecionamento conforme o perfil.
+
+Utilize hash seguro para armazenamento de senhas.
+
+Não armazene senhas em texto puro.
+
+## 6.3. Controle de permissões
+
+Implemente RBAC — Role-Based Access Control.
+
+Cada perfil deverá ter permissões específicas.
+
+CLIENTE_INTERNO:
+- Consultar cardápio;
+- Realizar pedidos;
+- Modificar pedidos permitidos;
+- Consultar seus pedidos;
+- Consultar comprovantes;
+- Solicitar suporte;
+- Consultar histórico.
+
+CLIENTE_EXTERNO:
+- As mesmas funcionalidades do cliente interno;
+- Cadastro obrigatório com CPF;
+- Acesso restrito às informações próprias.
+
+FUNCIONARIO_CANTINA:
+- Consultar fila;
+- Visualizar detalhes operacionais dos pedidos;
+- Iniciar preparo;
+- Concluir preparo;
+- Registrar entrega;
+- Registrar indisponibilidade;
+- Consultar pedidos cancelados;
+- Registrar ocorrências.
+
+GERENTE:
+- Todas as funções administrativas operacionais;
+- Gerenciar produtos;
+- Gerenciar categorias;
+- Gerenciar disponibilidade;
+- Gerenciar estoque;
+- Gerenciar fornecedores;
+- Gerenciar usuários;
+- Consultar relatórios;
+- Validar registros manuais.
+
+PROPRIETARIO:
+- Acesso gerencial e estratégico;
+- Consultar indicadores financeiros;
+- Consultar faturamento;
+- Consultar custos;
+- Consultar desempenho;
+- Gerenciar fornecedores e produtos, conforme a especificação dos requisitos.
+
+Importante: o proprietário não deverá possuir automaticamente acesso irrestrito a dados pessoais de clientes.
+
+Todas as permissões deverão ser verificadas no backend.
+
+---
+
+# 7. MÓDULO DO CLIENTE
+
+Este módulo representa a experiência de compra.
+
+A interface deverá ser simples, intuitiva e rápida, considerando que o consumidor possui um intervalo limitado.
+
+## 7.1. Página inicial
+
+Apresente:
+
+- Saudação personalizada;
+- Nome do usuário;
+- Horário de funcionamento;
+- Status da cantina;
+- Produtos em destaque;
+- Categorias;
+- Pedidos recentes;
+- Atalho para acompanhar pedido;
+- Indicadores de disponibilidade.
+
+Não sobrecarregue a página com informações administrativas.
+
+## 7.2. Cardápio digital
+
+Implemente um catálogo de produtos.
+
+Cada produto deverá apresentar:
+
+- Imagem;
+- Nome;
+- Descrição;
+- Categoria;
+- Preço;
+- Disponibilidade;
+- Tempo estimado de preparo, quando configurado;
+- Possibilidade de personalização;
+- Ingredientes ou informações adicionais, quando cadastrados.
+
+Implemente:
+
+- Pesquisa por nome;
+- Filtro por categoria;
+- Ordenação por preço;
+- Visualização de detalhes;
+- Identificação de produtos indisponíveis.
+
+Produtos indisponíveis não poderão ser adicionados ao carrinho.
+
+## 7.3. Carrinho de compras
+
+Implemente um carrinho funcional.
+
+O consumidor deverá conseguir:
+
+- Adicionar produtos;
+- Incrementar quantidades;
+- Decrementar quantidades;
+- Remover produtos;
+- Personalizar itens;
+- Visualizar subtotal;
+- Visualizar total;
+- Confirmar o pedido.
+
+A quantidade deverá ser validada conforme o estoque e as regras de negócio.
+
+O valor final deverá ser calculado no backend.
+
+Nunca confie no valor enviado pelo frontend.
+
+## 7.4. Personalização de produtos
+
+Permita modificações nos pedidos sem descaracterizar o produto original.
+
+Exemplos:
+
+- Remover ingredientes;
+- Adicionar observações;
+- Selecionar opções permitidas;
+- Ajustar componentes configuráveis.
+
+A personalização deverá respeitar as opções previamente cadastradas.
+
+O sistema deverá impedir modificações que não estejam disponíveis.
+
+## 7.5. Confirmação do pedido
+
+Antes de confirmar, apresente:
+
+- Produtos;
+- Quantidades;
+- Personalizações;
+- Valor total;
+- Forma de pagamento;
+- Identificação do consumidor.
+
+Após a confirmação, gere um pedido com identificador próprio e número de retirada.
+
+## 7.6. Acompanhamento
+
+Implemente uma página de acompanhamento em tempo real ou com atualização periódica.
+
+Estados possíveis:
+
+- AGUARDANDO_PAGAMENTO;
+- AGUARDANDO_PREPARO;
+- EM_PREPARO;
+- PRONTO_PARA_RETIRADA;
+- ENTREGUE;
+- CANCELADO.
+
+O cliente deverá visualizar somente os detalhes de seus próprios pedidos.
+
+## 7.7. Histórico e comprovantes
+
+Permita:
+
+- Consultar pedidos anteriores;
+- Consultar valores;
+- Consultar datas;
+- Consultar produtos;
+- Visualizar comprovantes;
+- Identificar pedidos cancelados.
+
+## 7.8. Suporte
+
+Implemente um módulo simples de suporte.
+
+O cliente poderá:
+
+- Abrir uma solicitação;
+- Informar o pedido relacionado;
+- Descrever o problema;
+- Acompanhar o status da solicitação.
+
+---
+
+# 8. MÓDULO OPERACIONAL DOS FUNCIONÁRIOS DA CANTINA
+
+Este módulo é um dos mais importantes do sistema.
+
+A interface deverá priorizar velocidade de leitura e operação, especialmente nos horários de pico.
+
+## 8.1. Painel operacional
+
+Apresente:
+
+- Total de pedidos pendentes;
+- Pedidos em preparo;
+- Pedidos prontos;
+- Pedidos concluídos;
+- Pedidos cancelados;
+- Atualização da fila;
+- Horário atual.
+
+## 8.2. Fila de pedidos
+
+Implemente uma fila organizada cronologicamente.
+
+Cada pedido deverá apresentar:
+
+- Número;
+- Horário;
+- Nome do cliente;
+- Quantidade de produtos;
+- Valor;
+- Status;
+- Tempo decorrido.
+
+O funcionário deverá conseguir visualizar e organizar a fila.
+
+Não exponha informações financeiras ou pessoais desnecessárias.
+
+## 8.3. Detalhes do pedido
+
+Ao selecionar um pedido, apresente:
+
+- Identificação;
+- Produtos;
+- Quantidades;
+- Personalizações;
+- Observações;
+- Horário;
+- Forma de pagamento;
+- Status.
+
+## 8.4. Fluxo de preparo
+
+Implemente os seguintes comandos:
+
+1. Receber pedido;
+2. Iniciar preparo;
+3. Registrar conclusão do preparo;
+4. Disponibilizar para retirada;
+5. Confirmar entrega.
+
+Cada alteração deverá ser persistida no banco.
+
+Registre data, horário e funcionário responsável pelas operações.
+
+## 8.5. Notificação
+
+Quando o pedido estiver pronto:
+
+- Atualize seu status;
+- Gere uma notificação para o cliente correspondente;
+- Atualize a tela de acompanhamento;
+- Exiba o pedido na seção de retirada.
+
+## 8.6. Validação da retirada
+
+Implemente a confirmação da identidade do consumidor.
+
+Utilize o número do pedido e um código de retirada ou mecanismo equivalente.
+
+O pedido não poderá ser entregue duas vezes.
+
+## 8.7. Indisponibilidade
+
+O funcionário poderá informar que determinado produto ou ingrediente está indisponível.
+
+Essa ação deverá:
+
+- Registrar a ocorrência;
+- Notificar o gerente;
+- Atualizar a disponibilidade conforme as permissões;
+- Impedir novas compras quando o item não puder ser fornecido.
+
+---
+
+# 9. MÓDULO ADMINISTRATIVO DO GERENTE
+
+O gerente deverá possuir ferramentas completas para controlar a operação da cantina.
+
+## 9.1. Dashboard administrativo
+
+Apresente indicadores como:
+
+- Vendas do dia;
+- Quantidade de pedidos;
+- Pedidos pendentes;
+- Pedidos concluídos;
+- Pedidos cancelados;
+- Produtos disponíveis;
+- Produtos indisponíveis;
+- Estoque próximo do limite mínimo.
+
+Utilize gráficos e indicadores visuais.
+
+## 9.2. Cadastro de produtos
+
+Implemente CRUD completo.
+
+Cada produto deverá possuir:
+
+- ID;
+- Nome;
+- Descrição;
+- Categoria;
+- Preço;
+- Custo unitário, quando aplicável;
+- Imagem;
+- Quantidade disponível ou configuração de disponibilidade;
+- Status;
+- Data de criação;
+- Data de atualização.
+
+Permita:
+
+- Cadastrar;
+- Consultar;
+- Editar;
+- Desativar;
+- Atualizar preço;
+- Atualizar disponibilidade.
+
+Produtos que já estejam associados a pedidos históricos não deverão ser excluídos fisicamente, comprometendo a integridade dos registros.
+
+Utilize exclusão lógica ou desativação.
+
+## 9.3. Categorias
+
+Implemente gerenciamento de categorias.
+
+Exemplos:
+
+- Lanches;
+- Bebidas;
+- Salgados;
+- Doces;
+- Refeições;
+- Combos.
+
+As categorias deverão possuir operações de cadastro, edição e desativação.
+
+## 9.4. Disponibilidade
+
+O gerente deverá conseguir:
+
+- Pausar produtos;
+- Reativar produtos;
+- Consultar itens indisponíveis;
+- Consultar disponibilidade;
+- Ajustar a oferta conforme o estoque.
+
+## 9.5. Gerenciamento de usuários
+
+Implemente:
+
+- Listagem;
+- Pesquisa;
+- Filtros;
+- Consulta de perfis;
+- Alteração de permissões autorizadas;
+- Ativação e desativação de contas.
+
+Não permita que o gerente altere ou promova indevidamente uma conta para proprietário.
+
+---
+
+# 10. MÓDULO DE ESTOQUE
+
+O estoque deverá ser integrado aos pedidos e ao gerenciamento dos produtos.
+
+Não desenvolva um estoque isolado.
+
+## 10.1. Cadastro de insumos
+
+Cada insumo deverá apresentar:
+
+- ID;
+- Nome;
+- Descrição;
+- Unidade de medida;
+- Quantidade atual;
+- Quantidade mínima;
+- Custo unitário;
+- Fornecedor relacionado;
+- Data de atualização.
+
+Exemplos:
+
+- Pão;
+- Queijo;
+- Presunto;
+- Refrigerante;
+- Embalagens;
+- Ingredientes.
+
+## 10.2. Entrada de estoque
+
+Permita registrar:
+
+- Insumo;
+- Quantidade;
+- Fornecedor;
+- Valor unitário;
+- Valor total;
+- Data;
+- Responsável;
+- Documento de referência;
+- Observações.
+
+## 10.3. Saída de estoque
+
+Permita registrar:
+
+- Insumo;
+- Quantidade;
+- Motivo;
+- Responsável;
+- Data;
+- Observações.
+
+Motivos possíveis:
+
+- Consumo operacional;
+- Perda;
+- Desperdício;
+- Ajuste;
+- Outros.
+
+## 10.4. Ficha técnica dos produtos
+
+Implemente uma associação entre produtos vendidos e insumos utilizados.
+
+Exemplo:
+
+Produto: X-Burger
+
+- 1 pão;
+- 1 hambúrguer;
+- 1 fatia de queijo;
+- 1 porção de molho.
+
+Quando o pedido for confirmado, o sistema deverá calcular e registrar a baixa dos insumos necessários, respeitando a ficha técnica.
+
+A operação deverá ocorrer de maneira transacional.
+
+Evite baixa duplicada quando um pedido sofrer atualização de status.
+
+Se o pedido for cancelado antes do preparo e a baixa já tiver ocorrido, execute o procedimento de estorno correspondente, respeitando as regras documentadas.
+
+## 10.5. Alertas
+
+Implemente:
+
+- Estoque baixo;
+- Estoque crítico;
+- Insumo esgotado;
+- Necessidade de reposição.
+
+## 10.6. Histórico
+
+Registre todas as movimentações.
+
+Não permita alterações silenciosas em registros históricos.
+
+Correções deverão gerar novos registros de ajuste, preservando a rastreabilidade.
+
+---
+
+# 11. MÓDULO DE FORNECEDORES
+
+Implemente um cadastro administrativo de fornecedores.
+
+Campos:
+
+- ID;
+- Nome ou razão social;
+- CNPJ ou CPF, quando aplicável;
+- E-mail;
+- Telefone;
+- Endereço;
+- Produtos ou insumos fornecidos;
+- Observações;
+- Status.
+
+Permita:
+
+- Cadastrar;
+- Consultar;
+- Atualizar;
+- Desativar;
+- Relacionar fornecedores a entradas de estoque.
+
+---
+
+# 12. MÓDULO FINANCEIRO E GERENCIAL
+
+O sistema deverá possuir um painel financeiro para gerente e proprietário, respeitando as permissões.
+
+## 12.1. Dashboard financeiro
+
+Apresente:
+
+- Faturamento diário;
+- Faturamento mensal;
+- Quantidade de vendas;
+- Ticket médio;
+- Custos registrados;
+- Produtos mais vendidos;
+- Comparação entre períodos;
+- Evolução do faturamento.
+
+## 12.2. Gráficos
+
+Utilize gráficos de:
+
+- Linha: evolução do faturamento;
+- Barras: vendas por período;
+- Barras horizontais: produtos mais vendidos;
+- Rosca: distribuição de pedidos por categoria;
+- Indicadores: ticket médio e quantidade de vendas.
+
+Os gráficos deverão ser alimentados por dados persistidos.
+
+Não utilize valores aleatórios ou números decorativos.
+
+## 12.3. Filtros
+
+Permita filtrar por:
+
+- Hoje;
+- Últimos sete dias;
+- Últimos trinta dias;
+- Mês atual;
+- Mês anterior;
+- Período personalizado.
+
+## 12.4. Relatórios
+
+Permita gerar relatórios de:
+
+- Vendas;
+- Faturamento;
+- Custos;
+- Produtos;
+- Pedidos;
+- Estoque.
+
+Implemente exportação CSV e, se possível, PDF.
+
+Os dados exportados deverão corresponder aos filtros selecionados.
+
+---
+
+# 13. SISTEMA DE PAGAMENTOS
+
+Implemente uma estrutura de pagamentos com suporte conceitual a:
+
+- PIX;
+- Cartão.
+
+O protótipo deverá apresentar o fluxo completo de pagamento, mas não deverá simular uma integração bancária real como se ela estivesse efetivamente conectada.
+
+Na ausência de credenciais e de um provedor contratado, utilize um adaptador de pagamento simulado.
+
+## 13.1. PIX
+
+Apresente:
+
+- Valor;
+- Identificação do pedido;
+- QR Code demonstrativo;
+- Código copia e cola demonstrativo;
+- Estado do pagamento;
+- Confirmação simulada.
+
+## 13.2. Cartão
+
+Implemente um fluxo demonstrativo de seleção de cartão.
+
+Não solicite ou armazene dados reais de cartões.
+
+Não armazene CVV ou números completos de cartões.
+
+Utilize dados fictícios de demonstração.
+
+## 13.3. Estados de pagamento
+
+- PENDENTE;
+- PROCESSANDO;
+- APROVADO;
+- RECUSADO;
+- CANCELADO;
+- ESTORNADO.
+
+## 13.4. Regras
+
+O pedido somente poderá ser liberado para produção após a confirmação do pagamento.
+
+A confirmação deverá ser processada pelo backend.
+
+O sistema deverá impedir:
+
+- Pedidos sem pagamento aprovado;
+- Confirmações duplicadas;
+- Cobranças duplicadas;
+- Alterações indevidas de valores;
+- Reutilização de uma mesma transação.
+
+---
+
+# 14. API REST — ESPECIFICAÇÃO DE ENDPOINTS
+
+Crie endpoints organizados por domínio.
+
+Utilize o prefixo:
+
+/api/v1
+
+## 14.1. Autenticação
+
+POST /api/v1/auth/register
+
+POST /api/v1/auth/login
+
+POST /api/v1/auth/logout
+
+POST /api/v1/auth/forgot-password
+
+POST /api/v1/auth/reset-password
+
+GET /api/v1/auth/me
+
+## 14.2. Usuários
+
+GET /api/v1/users
+
+GET /api/v1/users/:id
+
+PATCH /api/v1/users/:id
+
+PATCH /api/v1/users/:id/status
+
+## 14.3. Produtos
+
+GET /api/v1/products
+
+GET /api/v1/products/:id
+
+POST /api/v1/products
+
+PATCH /api/v1/products/:id
+
+DELETE /api/v1/products/:id
+
+PATCH /api/v1/products/:id/availability
+
+## 14.4. Categorias
+
+GET /api/v1/categories
+
+POST /api/v1/categories
+
+PATCH /api/v1/categories/:id
+
+DELETE /api/v1/categories/:id
+
+## 14.5. Pedidos
+
+GET /api/v1/orders
+
+GET /api/v1/orders/:id
+
+POST /api/v1/orders
+
+PATCH /api/v1/orders/:id
+
+POST /api/v1/orders/:id/cancel
+
+PATCH /api/v1/orders/:id/status
+
+POST /api/v1/orders/:id/prepare
+
+POST /api/v1/orders/:id/complete-preparation
+
+POST /api/v1/orders/:id/deliver
+
+GET /api/v1/orders/history
+
+GET /api/v1/orders/queue
+
+## 14.6. Pagamentos
+
+POST /api/v1/payments
+
+GET /api/v1/payments/:id
+
+POST /api/v1/payments/:id/confirm
+
+POST /api/v1/payments/:id/refund
+
+## 14.7. Estoque
+
+GET /api/v1/inventory
+
+GET /api/v1/inventory/:id
+
+POST /api/v1/inventory/entries
+
+POST /api/v1/inventory/exits
+
+GET /api/v1/inventory/movements
+
+PATCH /api/v1/inventory/:id/minimum-level
+
+## 14.8. Fornecedores
+
+GET /api/v1/suppliers
+
+POST /api/v1/suppliers
+
+GET /api/v1/suppliers/:id
+
+PATCH /api/v1/suppliers/:id
+
+DELETE /api/v1/suppliers/:id
+
+## 14.9. Financeiro
+
+GET /api/v1/financial/dashboard
+
+GET /api/v1/financial/sales
+
+GET /api/v1/financial/revenue
+
+GET /api/v1/financial/costs
+
+GET /api/v1/financial/average-ticket
+
+GET /api/v1/financial/top-products
+
+GET /api/v1/financial/comparison
+
+GET /api/v1/financial/reports/export
+
+## 14.10. Suporte e ocorrências
+
+POST /api/v1/support/tickets
+
+GET /api/v1/support/tickets
+
+GET /api/v1/support/tickets/:id
+
+PATCH /api/v1/support/tickets/:id
+
+POST /api/v1/incidents
+
+GET /api/v1/incidents
+
+Os endpoints são uma estrutura de referência. Ajuste métodos e rotas quando necessário para preservar a semântica REST, mas mantenha todas as operações previstas.
+
+Todos os endpoints deverão possuir:
+
+- Validação de entrada;
+- Autenticação quando necessária;
+- Autorização por perfil;
+- Tratamento de erros;
+- Respostas padronizadas;
+- Proteção contra operações indevidas.
+
+Documente a API utilizando OpenAPI/Swagger.
+
+---
+
+# 15. MODELAGEM DO BANCO DE DADOS
+
+Implemente uma modelagem relacional normalizada.
+
+Considere, no mínimo, as seguintes entidades:
+
+### Usuários
+- users;
+- roles;
+- user_roles, se necessário.
+
+### Catálogo
+- products;
+- categories;
+- product_images;
+- product_options.
+
+### Pedidos
+- orders;
+- order_items;
+- order_item_customizations;
+- order_status_history.
+
+### Pagamentos
+- payments;
+- payment_transactions.
+
+### Estoque
+- ingredients;
+- product_ingredients;
+- inventory_movements;
+- inventory_adjustments.
+
+### Fornecedores
+- suppliers;
+- supplier_ingredients.
+
+### Administração
+- notifications;
+- support_tickets;
+- incidents;
+- audit_logs;
+- operating_hours;
+- business_settings.
+
+Utilize:
+
+- Chaves primárias;
+- Chaves estrangeiras;
+- Índices;
+- Restrições de integridade;
+- Campos de data;
+- Relacionamentos adequados;
+- Valores monetários com precisão decimal.
+
+Os pedidos deverão preservar o preço praticado no momento da compra, mesmo que o produto seja posteriormente alterado.
+
+Não permita que a edição de um produto modifique o histórico de vendas.
+
+---
+
+# 16. REGRAS DE NEGÓCIO OBRIGATÓRIAS
+
+As regras abaixo deverão ser implementadas no backend e respeitadas em todas as operações.
+
+## RN01 — Limitação de pedidos por funcionário
+
+O sistema deverá limitar a quantidade de pedidos por funcionário conforme uma política configurável.
+
+Crie uma configuração administrativa para definir esse limite.
+
+## RN02 — Horário-limite
+
+Respeite o horário-limite para pedidos antecipados.
+
+O sistema deverá impedir novos pedidos após o limite configurado.
+
+## RN03 — Produtos indisponíveis
+
+Não permita selecionar ou comprar produtos indisponíveis.
+
+Valide a disponibilidade novamente no momento da confirmação.
+
+## RN04 — Alterações e cancelamentos
+
+Aplique as condições de alteração e cancelamento.
+
+Registre as alterações realizadas e impeça modificações incompatíveis com o estado atual do pedido.
+
+## RN05 — Identificação na retirada
+
+Confirme a identidade do consumidor antes de entregar o pedido.
+
+Utilize código de retirada ou mecanismo equivalente.
+
+## RN06 — Contingência
+
+Implemente um procedimento de contingência para indisponibilidade do sistema.
+
+Permita registrar manualmente pedidos e ocorrências quando necessário, mantendo-os identificados como registros de contingência.
+
+A regularização deverá passar pela validação do gerente.
+
+## RN07 — Confirmação do pagamento
+
+Somente libere o pedido para produção após confirmação do pagamento.
+
+## RN08 — Baixa no estoque
+
+Registre a baixa dos insumos quando o pedido for confirmado.
+
+Garanta que a operação não seja duplicada.
+
+## RN09 — Cancelamento após início do preparo
+
+Não permita o cancelamento de pedidos que já estejam em preparo.
+
+## RN10 — Numeração dos pedidos
+
+A documentação estabelece que cada pedido deverá possuir um número par.
+
+Implemente um identificador público de retirada com numeração par, distinto da chave primária interna do banco.
+
+Garanta unicidade e persistência dessa numeração.
+
+Não confunda o número público com o ID técnico do pedido.
+
+---
+
+# 17. REQUISITOS FUNCIONAIS — MATRIZ DE COBERTURA
+
+Implemente e valide os seguintes requisitos.
+
+## Grupo A — Pedidos e consumo
+
+RF01 — Consultar o cardápio.
+
+RF02 — Realizar pedidos antecipadamente.
+
+RF03 — Acompanhar o status do pedido.
+
+RF07 — Realizar pagamento online via PIX ou cartão.
+
+RF08 — Notificar o cliente quando o pedido estiver pronto.
+
+RF09 — Cancelar pedido antes do início do preparo, respeitando as regras.
+
+RF16 — Consultar detalhes dos pedidos.
+
+RF20 — Consultar pedidos anteriores.
+
+RF21 — Registrar ocorrências nos pedidos.
+
+RF41 — Exigir CPF no cadastro de usuários externos.
+
+RF42 — Consultar comprovantes.
+
+RF43 — Solicitar suporte.
+
+RF44 — Incrementar e decrementar itens do pedido.
+
+## Grupo B — Operação da cantina
+
+RF05 — Visualizar e organizar pedidos recebidos.
+
+RF15 — Visualizar a fila de pedidos.
+
+RF17 — Iniciar preparo.
+
+RF18 — Registrar conclusão do preparo.
+
+RF19 — Registrar entrega.
+
+RF22 — Informar indisponibilidade de itens.
+
+RF23 — Consultar pedidos por status.
+
+RF40 — Visualizar pedidos cancelados.
+
+## Grupo C — Gestão do catálogo
+
+RF04 — Cadastrar e atualizar produtos.
+
+RF06 — Controlar disponibilidade.
+
+RF24 — Cadastrar categorias.
+
+## Grupo D — Gestão administrativa
+
+RF11 — Cadastrar contas.
+
+RF12 — Realizar login.
+
+RF13 — Recuperar senha.
+
+RF14 — Editar dados do perfil.
+
+RF25 — Cadastrar fornecedores.
+
+RF26 — Atualizar dados de fornecedores.
+
+RF31 — Gerenciar usuários cadastrados.
+
+## Grupo E — Estoque
+
+RF27 — Registrar entradas de estoque.
+
+RF28 — Registrar saídas de estoque.
+
+RF29 — Definir níveis mínimos.
+
+## Grupo F — Operação e funcionamento
+
+RF30 — Bloquear pedidos fora dos horários de funcionamento.
+
+## Grupo G — Financeiro e indicadores
+
+RF10 — Gerar relatórios de vendas e faturamento diário e mensal.
+
+RF32 — Acompanhar vendas do dia.
+
+RF33 — Acompanhar custos.
+
+RF34 — Visualizar ticket médio.
+
+RF35 — Consultar métricas de vendas.
+
+RF36 — Exportar relatórios financeiros.
+
+RF37 — Comparar vendas entre períodos.
+
+RF38 — Identificar produtos mais vendidos.
+
+RF39 — Acompanhar faturamento por período.
+
+**Importante:** não omita requisitos apenas porque não fazem parte da primeira tela. Eles deverão estar contemplados na arquitetura e identificados quanto ao seu estágio de implementação.
+
+---
+
+# 18. REQUISITOS NÃO FUNCIONAIS
+
+## RNF01 — Desempenho
+
+A aplicação deverá apresentar carregamento rápido.
+
+Otimize consultas, renderizações e operações de rede.
+
+Considere o cenário de até 350 usuários simultâneos estabelecido pela documentação.
+
+Não declare que a aplicação suporta esse volume sem testes de carga.
+
+## RNF02 — Segurança administrativa
+
+Todas as áreas administrativas deverão exigir autenticação.
+
+## RNF03 — Confiabilidade offline
+
+A documentação exige que dados enviados antes de uma queda de internet permaneçam salvos localmente no aplicativo.
+
+Implemente mecanismos de persistência local e sincronização quando a conexão retornar, quando suportado.
+
+Não permita que operações críticas de pagamento ou estoque sejam consideradas concluídas sem confirmação do servidor.
+
+## RNF04 — Usabilidade
+
+A interface deverá ser simples e intuitiva para todos os stakeholders.
+
+## RNF05 — Manutenibilidade
+
+Documente:
+
+- Arquitetura;
+- Endpoints;
+- Entidades;
+- Regras de negócio;
+- Configurações;
+- Instalação;
+- Execução.
+
+## RNF06 — Portabilidade
+
+Garanta compatibilidade com navegadores modernos.
+
+## RNF07 — Multiplataforma
+
+A documentação prevê compatibilidade com Windows, Linux, iOS e Android.
+
+A primeira versão deverá priorizar uma aplicação web responsiva/PWA, conforme a priorização do projeto.
+
+Não alegue a existência de aplicativos nativos.
+
+## RNF08 — Acesso de convidados
+
+Não disponibilize acesso administrativo ou funcionalidades de gerenciamento para convidados.
+
+O acesso de consumidores externos deverá exigir cadastro.
+
+## RNF09 — Acessibilidade
+
+A aplicação deverá contemplar usuários com necessidades especiais.
+
+## RNF10 — LGPD
+
+Implemente princípios de proteção de dados, controle de acesso, minimização de informações, rastreabilidade e segurança.
+
+---
+
+# 19. RESTRIÇÕES TÉCNICAS E OPERACIONAIS
+
+Respeite as seguintes restrições da documentação:
+
+RT01 — Banco de dados obrigatoriamente relacional.
+
+RT02 — Considerar infraestrutura de rede preparada para até 350 conexões simultâneas.
+
+RT03 — Considerar que o orçamento de desenvolvimento é independente do orçamento operacional da cantina.
+
+RT04 — Proteger dados de pagamento e dados pessoais com criptografia, auditoria e controle de permissões.
+
+RT05 — Considerar dois computadores dedicados ao atendimento presencial.
+
+RT06 — Manter a documentação e prototipação estruturadas.
+
+RT07 — Garantir compatibilidade multiplataforma.
+
+RT08 — Considerar três monitores operacionais: dois destinados aos funcionários e um destinado aos clientes, além de um computador dedicado ao gerenciamento e visualização dos pedidos.
+
+Não é necessário simular a existência física desses equipamentos. Contudo, desenvolva interfaces que possam ser utilizadas nesses diferentes dispositivos.
+
+---
+
+# 20. TELAS ESPECIAIS PARA O AMBIENTE FÍSICO
+
+Desenvolva duas experiências adicionais.
+
+## 20.1. Tela dos funcionários
+
+Uma interface operacional em formato de painel, adequada para monitores.
+
+Apresente:
+
+- Pedidos recebidos;
+- Pedidos em preparo;
+- Pedidos prontos;
+- Pedidos concluídos;
+- Identificação visual clara;
+- Atualização frequente;
+- Alertas discretos.
+
+O layout deverá priorizar leitura rápida e interação por mouse ou touchscreen.
+
+## 20.2. Monitor dos clientes
+
+Desenvolva uma tela pública de acompanhamento de pedidos.
+
+Apresente:
+
+- Número do pedido;
+- Status;
+- Pedidos prontos para retirada;
+- Horário de atualização.
+
+Não exiba nomes completos, CPF, telefone ou dados pessoais dos clientes.
+
+A tela pública deverá exibir somente informações necessárias para a retirada.
+
+---
+
+# 21. DADOS DE DEMONSTRAÇÃO
+
+Crie uma base inicial com dados fictícios e coerentes.
+
+A aplicação deverá iniciar com informações suficientes para demonstrar os módulos.
+
+## 21.1. Usuários
+
+Crie contas de demonstração para:
+
+- Cliente interno;
+- Cliente externo;
+- Funcionário da cantina;
+- Gerente;
+- Proprietário.
+
+Disponibilize uma página de acesso demonstrativo com credenciais fictícias.
+
+As senhas deverão ser armazenadas com hash seguro.
+
+As contas de demonstração não poderão conceder acesso a dados reais.
+
+## 21.2. Produtos
+
+Cadastre exemplos:
+
+- X-Burger;
+- X-Salada;
+- Misto quente;
+- Coxinha;
+- Pão de queijo;
+- Refrigerante;
+- Suco natural;
+- Água mineral;
+- Café;
+- Brownie.
+
+Utilize imagens apropriadas e preços fictícios em reais.
+
+## 21.3. Estoque
+
+Crie insumos relacionados aos produtos.
+
+Exemplo:
+
+X-Burger:
+- Pão;
+- Hambúrguer;
+- Queijo;
+- Molho.
+
+X-Salada:
+- Pão;
+- Hambúrguer;
+- Queijo;
+- Alface;
+- Tomate.
+
+## 21.4. Histórico
+
+Crie pedidos demonstrativos em diferentes estados.
+
+Os dados deverão alimentar os gráficos e indicadores.
+
+Não misture dados de demonstração com transações reais.
+
+---
+
+# 22. NOTIFICAÇÕES E ATUALIZAÇÃO DE DADOS
+
+Implemente um sistema de notificações.
+
+Eventos relevantes:
+
+- Pedido confirmado;
+- Pagamento aprovado;
+- Pedido em preparo;
+- Pedido pronto;
+- Pedido cancelado;
+- Produto indisponível;
+- Estoque abaixo do mínimo;
+- Nova ocorrência.
+
+Priorize atualização em tempo real, utilizando WebSockets ou tecnologia equivalente quando disponível.
+
+Caso não seja possível, implemente atualização periódica com controle de frequência.
+
+Evite atualizações excessivas e duplicação de notificações.
+
+---
+
+# 23. SEGURANÇA E LGPD
+
+A segurança deverá ser tratada como parte central da arquitetura.
+
+Implemente:
+
+- Senhas com hash seguro;
+- Autenticação protegida;
+- Autorização no backend;
+- Validação de entradas;
+- Proteção contra SQL Injection;
+- Proteção contra XSS;
+- Proteção contra CSRF quando aplicável;
+- Controle de sessões;
+- Rate limiting;
+- Logs de auditoria;
+- Separação de permissões;
+- Tratamento seguro de erros.
+
+Não exponha:
+
+- Senhas;
+- Tokens;
+- Credenciais;
+- Informações de pagamento;
+- Dados pessoais desnecessários.
+
+Não registre informações sensíveis desnecessárias nos logs.
+
+Disponibilize mecanismos para:
+
+- Consulta dos dados pessoais;
+- Atualização de informações;
+- Solicitação de exclusão quando legalmente aplicável;
+- Registro de consentimentos quando necessário;
+- Transparência sobre utilização de dados.
+
+A implementação deverá respeitar os princípios da LGPD.
+
+---
+
+# 24. EXPERIÊNCIA DO USUÁRIO E MICROINTERAÇÕES
+
+A aplicação deverá apresentar comportamento visual consistente.
+
+Implemente:
+
+- Feedback ao adicionar produtos;
+- Animações discretas;
+- Confirmações antes de ações destrutivas;
+- Mensagens de sucesso;
+- Mensagens de erro;
+- Indicadores de carregamento;
+- Atualização visual de status;
+- Estados vazios;
+- Validação de formulários;
+- Confirmação de operações.
+
+Exemplos:
+
+Quando um produto for adicionado ao carrinho, apresente uma confirmação visual.
+
+Quando um pedido for confirmado, apresente seu número e o resumo da compra.
+
+Quando um funcionário iniciar o preparo, atualize imediatamente a representação visual do pedido.
+
+Quando um produto atingir o nível mínimo de estoque, apresente um alerta administrativo.
+
+Evite modais desnecessários.
+
+Não utilize alertas genéricos do navegador para operações comuns.
+
+---
+
+# 25. PRIORIZAÇÃO DE DESENVOLVIMENTO — MÉTODO MOSCOW
+
+Respeite a classificação estabelecida na documentação.
+
+## MUST HAVE
+
+Implementar prioritariamente:
+
+RF01, RF02, RF03, RF04, RF05, RF06, RF07, RF11, RF12, RF13, RF15, RF16, RF17, RF18, RF19, RF22, RF23, RF30, RF41 e RF44.
+
+RNF01, RNF02, RNF04, RNF06 e RNF10.
+
+Essas funcionalidades representam o núcleo operacional do MVP.
+
+## SHOULD HAVE
+
+RF08, RF09, RF10, RF14, RF20, RF24, RF27, RF28, RF31, RF32, RF38, RF39, RF40 e RF42.
+
+RNF05, RNF08 e RNF09.
+
+## COULD HAVE
+
+RF21, RF25, RF26, RF29, RF33, RF34, RF35, RF36, RF37 e RF43.
+
+RNF03.
+
+## WOULD HAVE
+
+RNF07, referente à disponibilização de aplicativos nativos Android e iOS.
+
+A primeira versão deverá priorizar a aplicação web responsiva/PWA.
+
+**Diretriz adicional:** embora a classificação MoSCoW determine a prioridade de implementação, a arquitetura deverá prever a expansão futura de todos os requisitos documentados.
+
+Não descarte funcionalidades complementares. Organize-as por etapas de implementação.
+
+---
+
+# 26. TESTES E VALIDAÇÃO
+
+Implemente testes para verificar o funcionamento dos principais fluxos.
+
+## 26.1. Testes de autenticação
+
+- Cadastro;
+- Login;
+- Logout;
+- Recuperação de senha;
+- Bloqueio de acesso não autorizado.
+
+## 26.2. Testes de pedidos
+
+- Criar pedido;
+- Adicionar produtos;
+- Modificar quantidades;
+- Validar estoque;
+- Validar horário;
+- Confirmar pagamento;
+- Iniciar preparo;
+- Concluir preparo;
+- Confirmar retirada;
+- Cancelar pedido permitido;
+- Bloquear cancelamento após início do preparo.
+
+## 26.3. Testes de estoque
+
+- Registrar entrada;
+- Registrar saída;
+- Realizar baixa;
+- Impedir estoque negativo;
+- Gerar alertas;
+- Verificar histórico.
+
+## 26.4. Testes de permissões
+
+Verifique se:
+
+- Clientes não acessam dashboards administrativos;
+- Funcionários não alteram permissões administrativas;
+- Gerentes não promovem usuários a proprietário;
+- Usuários não consultam pedidos de outras pessoas;
+- Proprietários acessam os indicadores permitidos.
+
+## 26.5. Testes financeiros
+
+Verifique:
+
+- Faturamento;
+- Ticket médio;
+- Vendas por período;
+- Produtos mais vendidos;
+- Comparações;
+- Exportações.
+
+---
+
+# 27. CRITÉRIOS DE QUALIDADE VISUAL
+
+O resultado deverá possuir acabamento profissional.
+
+Não utilize:
+
+- Layouts genéricos sem identidade;
+- Telas vazias;
+- Botões sem função;
+- Gráficos com valores aleatórios;
+- Informações repetidas;
+- Textos de preenchimento;
+- Cards excessivamente grandes;
+- Elementos visuais desalinhados;
+- Mistura desordenada de cores;
+- Navegação inconsistente.
+
+Cada módulo deverá possuir uma identidade visual coerente com o restante da aplicação.
+
+A área do cliente deverá ser mais acolhedora e comercial.
+
+A área dos funcionários deverá priorizar velocidade e legibilidade.
+
+A área administrativa deverá priorizar organização, análise e controle.
+
+A área do proprietário deverá priorizar indicadores e visão estratégica.
+
+---
+
+# 28. ENTREGÁVEIS OBRIGATÓRIOS
+
+Ao finalizar o desenvolvimento, disponibilize:
+
+1. Aplicação web funcional;
+2. API REST implementada;
+3. Estrutura de banco de dados relacional;
+4. Migrations;
+5. Seeds de demonstração;
+6. Sistema de autenticação;
+7. Controle de permissões;
+8. Módulo de clientes;
+9. Módulo operacional;
+10. Módulo administrativo;
+11. Módulo de estoque;
+12. Módulo financeiro;
+13. Sistema de notificações;
+14. Documentação dos endpoints;
+15. Documentação da arquitetura;
+16. Instruções para execução;
+17. Contas demonstrativas;
+18. Testes dos fluxos essenciais.
+
+Disponibilize uma visão de demonstração que permita navegar entre os diferentes perfis.
+
+---
+
+# 29. REGRAS INEGOCIÁVEIS DURANTE O DESENVOLVIMENTO
+
+1. Não substitua funcionalidades por representações estáticas.
+2. Não invente requisitos que contrariem a documentação.
+3. Não ignore regras de negócio.
+4. Não permita que o frontend contorne validações do backend.
+5. Não utilize armazenamento exclusivamente em memória.
+6. Não misture permissões de usuários.
+7. Não exponha informações pessoais desnecessárias.
+8. Não simule integrações externas como se fossem reais.
+9. Não gere indicadores financeiros sem base de dados.
+10. Não permita alterações inconsistentes de estoque.
+11. Não exclua informações históricas necessárias.
+12. Não crie telas administrativas acessíveis sem autenticação.
+13. Não comprometa a responsividade.
+14. Não abandone os requisitos complementares por causa da priorização do MVP.
+15. Não declare uma funcionalidade concluída sem testar seu comportamento.
+
+Se alguma funcionalidade não puder ser completamente implementada pelo ambiente do Google AI Studio, crie a estrutura correspondente, identifique a limitação e documente o que ainda precisa ser conectado.
+
+Não apresente funcionalidades simuladas como integrações reais.
+
+---
+
+# 30. ESTRATÉGIA DE EXECUÇÃO
+
+Desenvolva o projeto em etapas internas, mantendo a consistência entre elas.
+
+### ETAPA 1 — Estruturação
+- Analisar requisitos;
+- Planejar arquitetura;
+- Definir entidades;
+- Criar estrutura de pastas;
+- Configurar dependências;
+- Definir tokens visuais.
+
+### ETAPA 2 — Infraestrutura
+- Implementar banco relacional;
+- Criar migrations;
+- Implementar autenticação;
+- Configurar API;
+- Criar middlewares;
+- Configurar permissões.
+
+### ETAPA 3 — Operação
+- Implementar produtos;
+- Implementar cardápio;
+- Implementar carrinho;
+- Implementar pedidos;
+- Implementar pagamentos demonstrativos;
+- Implementar fila operacional.
+
+### ETAPA 4 — Administração
+- Implementar estoque;
+- Implementar fornecedores;
+- Implementar usuários;
+- Implementar categorias;
+- Implementar relatórios.
+
+### ETAPA 5 — Interface
+- Implementar dashboards;
+- Implementar navegação;
+- Implementar componentes;
+- Aplicar identidade visual;
+- Adaptar para dispositivos móveis.
+
+### ETAPA 6 — Integração e validação
+- Integrar frontend e backend;
+- Testar regras;
+- Testar permissões;
+- Validar persistência;
+- Testar os principais fluxos;
+- Corrigir inconsistências.
+
+---
+
+# 31. INSTRUÇÃO FINAL
+
+Agora desenvolva o CantinaTech.
+
+Não responda apenas com uma explicação, um planejamento ou um exemplo de código isolado.
+
+Construa a aplicação efetivamente dentro do ambiente disponível no Google AI Studio.
+
+Comece pela arquitetura, estrutura de dados e organização dos módulos, mas avance para a implementação funcional.
+
+A prioridade é entregar um protótipo integrado, navegável, visualmente consistente e demonstrável.
+
+O resultado deverá transmitir a sensação de uma plataforma real em funcionamento, na qual um cliente consegue realizar um pedido, um funcionário consegue prepará-lo, o gerente consegue administrar os recursos e o proprietário consegue acompanhar o desempenho do estabelecimento.
+
+**A documentação de requisitos é a referência central do projeto. A identidade visual em tons de rosa e suas cores complementares é obrigatória. A integridade das regras de negócio, a persistência dos dados e a funcionalidade dos fluxos são indispensáveis.**
+
+Ao concluir, apresente um relatório de implementação indicando:
+
+- Funcionalidades efetivamente implementadas;
+- Requisitos atendidos;
+- Requisitos parcialmente implementados;
+- Requisitos pendentes;
+- Limitações técnicas;
+- Credenciais demonstrativas;
+- Como executar e testar a aplicação.
+
+Não declare o projeto integralmente concluído caso existam requisitos obrigatórios sem implementação.
