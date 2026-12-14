@@ -8,6 +8,8 @@ COPY package.json package-lock.json ./
 RUN npm ci --legacy-peer-deps --no-fund --no-audit
 COPY . .
 RUN npm run build
+# O código usa sintaxe TypeScript que o Node não executa direto; compila o servidor para JS.
+RUN npx esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=build/server.js
 
 # --- 2. Imagem final: servidor + dist ---
 FROM node:24-slim
@@ -17,8 +19,7 @@ ENV NODE_ENV=production \
     CANTINATECH_DB_PATH=/data/cantinatech.db
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --legacy-peer-deps --no-fund --no-audit && npm cache clean --force
-COPY server.ts ./
-COPY src ./src
+COPY --from=build /app/build/server.js ./server.js
 COPY --from=build /app/dist ./dist
 
 # O banco SQLite fica em /data (volume), gravável pelo usuário sem privilégios.
@@ -30,4 +31,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
 
-CMD ["node", "server.ts"]
+CMD ["node", "server.js"]
